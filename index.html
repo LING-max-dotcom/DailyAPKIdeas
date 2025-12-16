@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online PDF to Word converter. Convert PDF files to DOCX format with drag-and-drop interface. No registration required.">
+    <meta name="keywords" content="PDF to Word, PDF converter, DOCX, online converter, free PDF converter">
+    <meta name="author" content="PDF to Word Converter">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="PDF to Word Converter - Free Online Tool">
+    <meta property="og:description" content="Convert PDF files to Word documents with our free online tool. Fast, secure, and easy to use.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF to Word Converter - Free Online Tool">
+    <meta name="twitter:description" content="Convert PDF files to Word documents with our free online tool. Fast, secure, and easy to use.">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PDF to Word Converter">
+    
+    <title>PDF to Word Converter - Free Online Tool</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzRmNDZlNSIvPgo8cGF0aCBkPSJNOSAxMkMxMC4xIDExLjUgMTEuNSAxMSAxMyAxMVYxN0MxMS41IDE3IDEwLjEgMTYuNSA5IDE2VjEyWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE0IDExVjE3SDIxVjE1QzIwLjUgMTUgMjAgMTQuNSAyMCAxM1Y5SDE0VjExWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" as="script">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/docx/8.3.2/docx.min.js" as="script">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>PDF to Word Converter</h1>
+            </div>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon light-icon">☀️</span>
+                    <span class="theme-icon dark-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Convert PDF to Word Documents</h2>
+                <p>Transform your PDF files into editable Word documents in seconds. Free, secure, and works in your browser.</p>
+            </div>
+        </section>
+
+        <!-- Converter Section -->
+        <section class="converter">
+            <div class="container">
+                <!-- Upload Area -->
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📄</div>
+                        <h3>Drop your PDF file here</h3>
+                        <p>or click to select a file</p>
+                        <input type="file" id="fileInput" accept=".pdf" class="file-input">
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-details">
+                            <span class="file-name" id="fileName"></span>
+                            <span class="file-size" id="fileSize"></span>
+                        </div>
+                        <button id="clearFile" class="clear-btn" aria-label="Clear selected file">×</button>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing your file...</p>
+                </div>
+
+                <!-- Status Section -->
+                <div class="status-section" id="statusSection" style="display: none;">
+                    <div class="status-icon">✅</div>
+                    <h3>Conversion Complete!</h3>
+                    <p>Your Word document is ready for download.</p>
+                    <button id="downloadBtn" class="download-btn">
+                        Download Word Document
+                    </button>
+                    <button id="convertAnotherBtn" class="convert-another-btn">
+                        Convert Another File
+                    </button>
+                </div>
+
+                <!-- Error Section -->
+                <div class="error-section" id="errorSection" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Conversion Failed</h3>
+                    <p id="errorMessage"></p>
+                    <button id="tryAgainBtn" class="try-again-btn">Try Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Our PDF to Word Converter?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Fast Conversion</h3>
+                        <p>Convert your PDF to Word documents in seconds with our optimized processing engine.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure & Private</h3>
+                        <p>All processing happens in your browser. Your files never leave your device.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Works seamlessly on desktop, tablet, and mobile devices with responsive design.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💯</div>
+                        <h3>100% Free</h3>
+                        <p>No registration required. Convert as many files as you want completely free.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Upload Your PDF</h3>
+                        <p>Drag and drop your PDF file or click to select it from your device.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Automatic Conversion</h3>
+                        <p>Our tool extracts text, images, and formatting from your PDF automatically.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Download Word File</h3>
+                        <p>Download your newly created Word document and start editing immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 PDF to Word Converter. All rights reserved.</p>
+            <p>Powered by PDF.js and DocX libraries. Built for privacy and convenience.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Loading converter...</p>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.3.2/docx.min.js"></script>
+    
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
