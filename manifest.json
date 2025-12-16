@@ -1,0 +1,13 @@
+{
+    "name": "PDF to Word Converter",
+    "short_name": "PDF2Word",
+    "description": "Convert PDF files to Word documents directly in your browser. Fast, secure, and free.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#4f46e5",
+    "theme_color": "#4f46e5",
+    "orientation": "portrait-primary",
+    "categories": ["productivity", "utilities", "business"],
+    "lang": "en",
+    "dir": "ltr"
+}
